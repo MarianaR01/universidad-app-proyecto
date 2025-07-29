@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detalles del Profesor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container mt-5">
+        <h2><i class="bi bi-person-badge"></i> Detalles del Profesor</h2>
+        <div class="card mt-3 shadow-sm" style="max-width: 600px;">
+            <div class="card-body">
+                <h5 class="card-title" th:text="${profesor.nombre} + ' ' + ${profesor.primerApellido} + ' ' + ${profesor.segundoApellido}"></h5>
+                <p><i class="bi bi-gender-ambiguous me-2"></i><strong>Género:</strong> <span th:text="${profesor.genero}"></span></p>
+                <p><i class="bi bi-calendar-check me-2"></i><strong>Fecha de Alta:</strong> <span th:text="${profesor.fechaAlta}"></span></p>
+                <p><i class="bi bi-currency-dollar me-2"></i><strong>Salario:</strong> $<span th:text="${profesor.salario}"></span></p>
+                <p><i class="bi bi-building me-2"></i><strong>Facultad:</strong> <span th:text="${profesor.facultad.nombre}"></span></p>
+                <div th:if="${profesor.foto != null}">
+                    <img th:src="@{'/uploads/' + ${profesor.foto}}" alt="Foto del Profesor" class="img-thumbnail mt-3" style="max-width: 200px;" />
+                </div>
+            </div>
+        </div>
+
+        <a th:href="@{/profesores}" class="btn btn-secondary mt-3"><i class="bi bi-arrow-left-circle"></i> Volver al listado</a>
+    </div>
+</body>
+</html>
